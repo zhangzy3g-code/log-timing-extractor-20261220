@@ -1,3 +1,3 @@
-import re,glob
-f,=glob.glob('/input/*')
-open('/output/%s.out'%f[7:-3],'w').write(str(sum(map(int,re.findall('took=(\\d{1,30})ms',open(f).read())))))
+import re, glob
+a, = glob.glob('/input/*');
+print(sum(map(int, re.findall(r'took=(\d{1,30})ms', open(a).read()))), file = open('/out%s.out'%a[3: -3],'w'))
